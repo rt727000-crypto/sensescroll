@@ -6,7 +6,9 @@ import com.google.mediapipe.framework.image.MPImage
 import com.google.mediapipe.tasks.core.BaseOptions
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarker
+import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarkerResult
 import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarker
+import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarkerResult
 
 class VisionController(context: Context) {
 
@@ -20,7 +22,7 @@ class VisionController(context: Context) {
                 FaceLandmarker.FaceLandmarkerOptions.builder()
                     .setBaseOptions(BaseOptions.builder().setModelAssetPath("face_landmarker.task").build())
                     .setRunningMode(RunningMode.LIVE_STREAM)
-                    .setResultListener { result, _ ->
+                    .setResultListener { result: FaceLandmarkerResult, _: MPImage ->
                         val face = result.faceLandmarks().firstOrNull() ?: return@setResultListener
                         val upperLid = face[159].y()
                         val lowerLid = face[145].y()
@@ -45,8 +47,8 @@ class VisionController(context: Context) {
                     .setBaseOptions(BaseOptions.builder().setModelAssetPath("hand_landmarker.task").build())
                     .setRunningMode(RunningMode.LIVE_STREAM)
                     .setNumHands(1)
-                    .setResultListener { result, _ ->
-                        val hand = result.handLandmarks().firstOrNull() ?: return@setResultListener
+                    .setResultListener { result: HandLandmarkerResult, _: MPImage ->
+                        val hand = result.landmarks().firstOrNull() ?: return@setResultListener
                         val wrist = hand[0]
                         val indexTip = hand[8]
                         val middleTip = hand[12]
