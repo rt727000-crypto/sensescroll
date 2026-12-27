@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SenseScroll</string>
+    <string name="accessibility_desc">Прокрутка экрана жестами взгляда, руки и голосовыми командами</string>
+</resources>
